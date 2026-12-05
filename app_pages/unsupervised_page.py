@@ -1,7 +1,9 @@
 import pandas as pd
 import streamlit as st
+from sklearn.preprocessing import StandardScaler
 
-from mlplay import datasets, plots, unsupervised as uns
+from mlplay import datasets, plots
+from mlplay import unsupervised as uns
 
 st.title("Unsupervised learning")
 ds = st.sidebar.selectbox("Dataset", datasets.CLUSTERING)
@@ -12,7 +14,7 @@ eps = st.sidebar.slider("DBSCAN eps", 0.1, 3.0, 0.5, 0.05) if algo == "DBSCAN" e
 min_samples = st.sidebar.slider("DBSCAN min_samples", 2, 20, 5) if algo == "DBSCAN" else 5
 
 X, y, feats, _ = datasets.load(ds, noise=noise)
-from sklearn.preprocessing import StandardScaler
+
 Xs = StandardScaler().fit_transform(X)
 labels = uns.fit_cluster(algo, Xs, k=k, eps=eps, min_samples=min_samples)
 X2, evr = uns.project_2d(X)

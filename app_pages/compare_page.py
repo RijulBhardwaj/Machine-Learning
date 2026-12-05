@@ -1,7 +1,8 @@
 import pandas as pd
 import streamlit as st
 
-from mlplay import datasets, supervised as sup
+from mlplay import datasets
+from mlplay import supervised as sup
 
 st.title("Compare models")
 task = st.sidebar.radio("Task", ["classification", "regression"])

@@ -1,7 +1,9 @@
 import numpy as np
 import pytest
 
-from mlplay import datasets, supervised as sup, unsupervised as uns
+from mlplay import datasets
+from mlplay import supervised as sup
+from mlplay import unsupervised as uns
 
 
 @pytest.mark.parametrize("name", datasets.CLASSIFICATION + datasets.REGRESSION)

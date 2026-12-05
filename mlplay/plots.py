@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -97,5 +98,83 @@ def pca_fig(evr):
     x = np.arange(1, len(evr) + 1)
     ax.bar(x, evr, label="per component"); ax.plot(x, np.cumsum(evr), "o-", color=PALETTE[3], label="cumulative")
     ax.set(xlabel="Principal component", ylabel="Explained variance ratio", title="PCA explained variance"); ax.legend()
+    fig.tight_layout()
+    return fig
+
+
+def gd_fig(info, upto: int):
+    W, B, L = info["grid"]
+    p = info["path"][: upto + 1]
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.contourf(W, B, L, levels=25, cmap="viridis_r")
+    ax.plot(p[:, 0], p[:, 1], "o-", color="#d62728", ms=3)
+    ax.plot(*p[-1], "o", color="white", mec="#d62728")
+    ax.set_xlabel("slope w"); ax.set_ylabel("intercept b"); ax.set_title(f"Loss surface, step {upto}")
+    fig.tight_layout()
+    return fig
+
+
+def kmeans_step_fig(X2, step, title="K-Means"):
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.scatter(X2[:, 0], X2[:, 1], c=[PALETTE[l % 7] for l in step["labels"]], s=12, alpha=.6)
+    c = step["centroids"]
+    ax.scatter(c[:, 0], c[:, 1], marker="X", s=160, c="black", edgecolor="white")
+    ax.set_title(f"{title}: iteration {step['iter']}, inertia {step['inertia']:.1f}")
+    fig.tight_layout()
+    return fig
+
+
+def gmm_step_fig(X2, step):
+    from matplotlib.patches import Ellipse
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.scatter(X2[:, 0], X2[:, 1], c=[PALETTE[l % 7] for l in step["labels"]], s=12, alpha=.6)
+    for j, (m, cv) in enumerate(zip(step["means"], step["covariances"])):
+        vals, vecs = np.linalg.eigh(cv)
+        ang = np.degrees(np.arctan2(vecs[1, 1], vecs[0, 1]))
+        ax.add_patch(Ellipse(m, 4 * np.sqrt(vals[1]), 4 * np.sqrt(vals[0]), angle=ang, fill=False,
+                             ec=PALETTE[j % 7], lw=2))
+    ax.set_title(f"EM step {step['iter']}, log-likelihood {step['log_likelihood']:.1f}")
+    fig.tight_layout()
+    return fig
+
+
+def complexity_fig(param, values, tr, va, metric):
+    fig, ax = plt.subplots(figsize=(6, 4))
+    for arr, lab, col in [(tr, "train", "#1f77b4"), (va, "cross-validated", "#d62728")]:
+        m, s = arr.mean(1), arr.std(1)
+        ax.plot(values, m, "o-", label=lab, color=col)
+        ax.fill_between(values, m - s, m + s, alpha=.15, color=col)
+    best = int(np.argmax(va.mean(1)))
+    ax.axvline(values[best], ls="--", color="grey")
+    ax.set_xlabel(param); ax.set_ylabel(metric); ax.legend()
+    ax.set_ylim(max(-0.5, min(va.mean(1).min(), tr.mean(1).min()) - .05), 1.02)
+    ax.set_title("Bias-variance: train vs cross-validated score")
+    fig.tight_layout()
+    return fig
+
+
+def importance_fig(rows):
+    fig, ax = plt.subplots(figsize=(5.5, max(2, .35 * len(rows) + 1)))
+    r = rows[::-1]
+    ax.barh([x["feature"] for x in r], [x["importance"] for x in r], xerr=[x["std"] for x in r], color="#1f77b4")
+    ax.set_xlabel("score drop when feature is shuffled"); ax.set_title("Permutation importance (test split)")
+    fig.tight_layout()
+    return fig
+
+
+def pdp_fig(grid, avg, name, ylabel):
+    fig, ax = plt.subplots(figsize=(5, 3.5))
+    ax.plot(grid, avg, color="#d62728"); ax.set_xlabel(name); ax.set_ylabel(ylabel)
+    ax.set_title(f"Partial dependence on {name}")
+    fig.tight_layout()
+    return fig
+
+
+def projection_fig(Z, y, title, names=None):
+    fig, ax = plt.subplots(figsize=(5, 4))
+    for i, c in enumerate(np.unique(y)):
+        ax.scatter(Z[y == c, 0], Z[y == c, 1] if Z.shape[1] > 1 else np.zeros((y == c).sum()), s=14,
+                   color=PALETTE[i % 7], label=names[i] if names and i < len(names) else str(c))
+    ax.set_title(title); ax.legend(fontsize=7)
     fig.tight_layout()
     return fig

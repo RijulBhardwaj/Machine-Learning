@@ -1,0 +1,5 @@
+line-length = 110
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+# legacy dense teaching code: one-line plot statements and long lines are accepted
+ignore = ["E501", "E702", "E741", "B905"]

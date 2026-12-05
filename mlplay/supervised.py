@@ -4,15 +4,19 @@ from __future__ import annotations
 import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.linear_model import LinearRegression, LogisticRegression, Ridge
-from sklearn.metrics import (accuracy_score, confusion_matrix, mean_absolute_error,
-                             mean_squared_error, r2_score)
-from sklearn.model_selection import (StratifiedKFold, KFold, cross_val_score,
-                                     learning_curve, train_test_split)
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score,
+)
+from sklearn.model_selection import KFold, StratifiedKFold, cross_val_score, learning_curve, train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
-from sklearn.svm import SVC, SVR
+from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 
 from .scratch import LinearRegressionGD, RidgeClosedForm

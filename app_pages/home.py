@@ -9,4 +9,9 @@ st.markdown("""
 - **Unsupervised**: K-Means, Gaussian mixture (sklearn and from-scratch EM), agglomerative, DBSCAN. Elbow and silhouette charts,
   2D cluster plot, PCA explained variance.
 - **Compare models**: 5-fold cross-validation table across all models on one dataset.
+- **Step-through**: replay gradient descent on its loss surface, k-means iterations and EM steps.
+- **Bias-variance lab**: complexity slider with train vs cross-validated curves.
+- **Explain model**: permutation importance and partial dependence.
+- **PCA / LDA**: from-scratch NumPy versions checked against scikit-learn.
+- Supervised page also accepts your own CSV.
 """)

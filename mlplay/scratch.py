@@ -138,7 +138,7 @@ def gmm_em(X, k: int, max_iter: int = 200, tol: float = 1e-6, seed: int = 0,
     w = np.array([(labels0 == j).mean() for j in range(k)]).clip(1e-3)
     w /= w.sum()
     prev, n_iter = -np.inf, 0
-    for n_iter in range(1, max_iter + 1):
+    for n_iter in range(1, max_iter + 1):  # noqa: B007 (n_iter is returned)
         logp = np.stack([np.log(w[j]) + _log_gauss(X, means[j], covs[j]) for j in range(k)], 1)
         mx = logp.max(1, keepdims=True)
         lse = mx[:, 0] + np.log(np.exp(logp - mx).sum(1))

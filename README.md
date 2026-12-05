@@ -13,7 +13,12 @@ had several bugs; they are now clean, tested functions behind one app.
 - **Unsupervised page**: clustering with silhouette score and adjusted Rand index, a 2D cluster plot (PCA when needed),
   K-Means elbow and silhouette sweep over k, and PCA explained variance.
 - **Compare models page**: 5-fold (adjustable) cross-validation table for every model on a dataset.
-- All data is generated or bundled by scikit-learn (iris, wine, breast_cancer, diabetes, make_moons, make_blobs, a synthetic cubic curve). Nothing is downloaded.
+- **Step-through page**: replay gradient descent on its loss surface, k-means iterations and EM steps with a slider.
+- **Bias-variance lab**: polynomial degree / tree depth / k slider with train vs 5-fold CV curves and a checkpoint question.
+- **Explain model**: permutation importance (held-out split) and partial dependence.
+- **PCA / LDA page**: from-scratch NumPy implementations (`mlplay/decomp.py`) compared live with scikit-learn.
+- **Upload your own CSV** on the Supervised page (numeric features, 10 MB cap).
+- All built-in data is generated or bundled by scikit-learn (iris, wine, breast_cancer, diabetes, make_moons, make_blobs, a synthetic cubic curve). Nothing is downloaded.
 
 ## Algorithm index
 | Algorithm | Where | Original script |
@@ -29,7 +34,7 @@ had several bugs; they are now clean, tested functions behind one app.
 | K-Means (from scratch) | `mlplay/scratch.py: kmeans` | .../K - Means Clustering.py |
 | Gaussian Mixture via EM (from scratch) | `mlplay/scratch.py: gmm_em` | .../Gaussian Mixture.py |
 | Agglomerative, DBSCAN, sklearn K-Means / GMM | `mlplay/unsupervised.py` | new |
-| PCA | `mlplay/unsupervised.py`, boundary plot | the PCA/LDA/Isomap/AutoEncoder files were empty |
+| PCA (from scratch, SVD) and LDA (from scratch, Fisher) | `mlplay/decomp.py` | the PCA/LDA files were empty (Isomap/AutoEncoder still not implemented) |
 
 The original scripts were removed (their logic lives in `mlplay/`). Sklearn counterparts of each scratch algorithm are
 selectable in the app so you can compare them side by side.
@@ -50,9 +55,18 @@ selectable in the app so you can compare them side by side.
 - Scratch implementations are checked against scikit-learn in `tests/test_scratch.py` (coefficients, inertia, partition agreement, log-likelihood).
 
 ## Limitations
-- Small, clean teaching datasets only; no hyperparameter search, no feature engineering, no custom data upload.
+- Small, clean teaching datasets only; no hyperparameter-search visualisation or feature engineering; uploaded CSVs use numeric columns only.
 - Polynomial regression on `diabetes` (degree 3) badly overfits; that is intentional teaching content, not a bug.
 - Test split and CV use a fixed seed; no confidence intervals beyond the fold standard deviation.
+
+## Who it's for / business value
+Instructors, bootcamps and self-learners who need to show overfitting, EM or gradient descent live and let students
+try the same models on their own data, without writing notebooks.
+
+## Tests and QA
+`pytest -q` (62 tests: scratch vs sklearn, PCA/LDA vs sklearn, step recordings monotone, lab, explain, CSV, AppTest per page),
+`ruff check .`, `bandit -r mlplay app_pages -ll`, `pip-audit -r requirements.txt` (no known vulnerabilities), CI in `.github/workflows/ci.yml`.
+Decisions and research sources: `docs/DECISIONS.md`.
 
 ## Run locally
 ```
@@ -62,4 +76,4 @@ python -m pytest -q
 ```
 
 ## Deploy
-On share.streamlit.io create an app from this repo with main file `streamlit_app.py` (Python 3.13). No secrets are needed.
+On share.streamlit.io create an app from this repo with main file `streamlit_app.py` (branch `ccr-89469e25-qxfhkm`, Python 3.13). No secrets are needed.

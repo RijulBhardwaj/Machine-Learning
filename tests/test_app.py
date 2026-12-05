@@ -12,7 +12,9 @@ class AppTest:
         return _AT.from_file(str(ROOT / path), **kw)
 
 PAGES = ["app_pages/home.py", "app_pages/supervised_page.py",
-         "app_pages/unsupervised_page.py", "app_pages/compare_page.py"]
+         "app_pages/unsupervised_page.py", "app_pages/compare_page.py",
+         "app_pages/steps_page.py", "app_pages/lab_page.py", "app_pages/explain_page.py",
+         "app_pages/decomp_page.py"]
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -37,3 +39,10 @@ def test_unsupervised_dbscan():
 
 def test_main_entry():
     assert not AppTest.from_file("streamlit_app.py", default_timeout=120).run().exception
+
+
+def test_steps_other_algorithms():
+    at = AppTest.from_file("app_pages/steps_page.py", default_timeout=120).run()
+    for opt in ["K-Means", "Gaussian mixture (EM)"]:
+        at.sidebar.radio[0].set_value(opt).run()
+        assert not at.exception

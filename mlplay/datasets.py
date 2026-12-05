@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 from sklearn import datasets as skd
 
 CLASSIFICATION = ["iris", "wine", "breast_cancer", "moons", "blobs"]
@@ -30,3 +31,26 @@ def load(name: str, n_samples: int = 300, noise: float = 0.25, seed: int = 0):
     d = loaders[name]()
     names = list(d.target_names) if hasattr(d, "target_names") else None
     return d.data, d.target, list(d.feature_names), names
+
+
+def from_csv(df, target: str, task: str, max_rows: int = 5000):
+    """Turn an uploaded DataFrame into (X, y, feature_names, target_names).
+    Keeps numeric feature columns only, drops rows with missing values, caps rows for speed."""
+    if target not in df.columns:
+        raise ValueError(f"target column {target!r} not found")
+    feats = [c for c in df.columns if c != target and pd.api.types.is_numeric_dtype(df[c])]
+    if not feats:
+        raise ValueError("no numeric feature columns found")
+    d = df[feats + [target]].dropna().head(max_rows)
+    if len(d) < 20:
+        raise ValueError("need at least 20 complete rows")
+    if task == "classification":
+        cat = d[target].astype("category")
+        codes, names = cat.cat.codes.to_numpy(), [str(c) for c in cat.cat.categories]
+        if len(names) > 20 or len(names) < 2:
+            raise ValueError("classification target needs 2-20 distinct values")
+        y = codes
+    else:
+        y = pd.to_numeric(d[target], errors="raise").to_numpy(float)
+        names = None
+    return d[feats].to_numpy(float), y, feats, names

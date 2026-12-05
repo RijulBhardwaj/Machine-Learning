@@ -2,11 +2,13 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from mlplay import datasets, plots, supervised as sup
+from mlplay import datasets, plots
+from mlplay import supervised as sup
 
 st.title("Supervised learning")
 task = st.sidebar.radio("Task", ["classification", "regression"])
 dsname = st.sidebar.selectbox("Dataset", datasets.CLASSIFICATION if task == "classification" else datasets.REGRESSION)
+upload = st.sidebar.file_uploader("...or upload your own CSV", type="csv")
 noise = st.sidebar.slider("Noise (synthetic sets)", 0.0, 1.0, 0.25, 0.05)
 test_size = st.sidebar.slider("Test fraction", 0.1, 0.5, 0.25, 0.05)
 model_name = st.sidebar.selectbox("Model", sup.CLASSIFIERS if task == "classification" else sup.REGRESSORS)
@@ -26,6 +28,14 @@ if model_name == "Decision Tree" and task == "regression":
     params["max_depth"] = st.sidebar.slider("max_depth", 1, 15, 3)
 
 X, y, feats, cnames = datasets.load(dsname, noise=noise)
+if upload is not None:
+    df = pd.read_csv(upload)
+    target = st.sidebar.selectbox("Target column", list(df.columns), index=len(df.columns) - 1)
+    try:
+        X, y, feats, cnames = datasets.from_csv(df, target, task)
+        dsname = f"uploaded CSV ({upload.name})"
+    except ValueError as e:
+        st.sidebar.error(f"Upload not usable ({e}); showing the built-in dataset.")
 st.caption(f"{dsname}: {X.shape[0]} samples, {X.shape[1]} features. Metrics below are on a "
            f"{int((1 - test_size) * 100)}/{int(test_size * 100)} hold-out split (seed 0).")
 res = sup.evaluate(sup.build_model(model_name, task, **params), X, y, task, test_size=test_size)
