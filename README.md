@@ -1,5 +1,7 @@
 # ML Playground
 
+**Live app:** [https://rijulbhardwaj-machine-learning-streamlit-app-ccr-89469e2-4eumrw.streamlit.app/](https://rijulbhardwaj-machine-learning-streamlit-app-ccr-89469e2-4eumrw.streamlit.app/)
+
 [![ci](https://github.com/RijulBhardwaj/machine-learning/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/machine-learning/actions/workflows/ci.yml)
 [![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/machine-learning&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
 
