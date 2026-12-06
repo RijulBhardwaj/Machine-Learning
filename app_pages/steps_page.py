@@ -1,6 +1,6 @@
 import streamlit as st
 
-from mlplay import datasets, plots, steps
+from mlplay import datasets, plots, quiz, steps
 
 st.title("Step through the algorithms")
 st.caption("Drag the slider to replay each iteration of the from-scratch implementations.")
@@ -33,3 +33,4 @@ else:
         st.pyplot(plots.gmm_step_fig(X, hist[t - 1]))
         st.caption("E-step: compute each point's responsibility for each Gaussian. M-step: refit means, covariances and "
                    "weights. The log-likelihood never decreases.")
+quiz.checkpoint("steps_page", [('In k-means, inertia across iterations...', ['Never increases', 'Can go up and down'], 0, 'Both assignment and update steps reduce or keep inertia.'), ('Gradient descent with a very large learning rate usually...', ['Converges faster', 'Overshoots and may diverge'], 1, 'Steps jump over the minimum.'), ('The EM log-likelihood...', ['Never decreases', 'Oscillates randomly'], 0, 'EM is a monotone ascent on the likelihood.')])

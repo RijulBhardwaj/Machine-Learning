@@ -6,7 +6,7 @@ import pandas as pd
 from sklearn import datasets as skd
 
 CLASSIFICATION = ["iris", "wine", "breast_cancer", "moons", "blobs"]
-REGRESSION = ["diabetes", "synthetic_curve"]
+REGRESSION = ["diabetes", "synthetic_curve", "sine_small"]
 CLUSTERING = ["blobs", "moons", "iris", "wine", "breast_cancer"]
 
 
@@ -19,6 +19,10 @@ def load(name: str, n_samples: int = 300, noise: float = 0.25, seed: int = 0):
         X, y = skd.make_blobs(n_samples=n_samples, centers=3, cluster_std=1.0 + noise,
                               random_state=seed)
         return X, y, ["x1", "x2"], ["blob 0", "blob 1", "blob 2"]
+    if name == "sine_small":  # tiny noisy sample: n=40 from sin(x), noise std = `noise`
+        rng = np.random.default_rng(seed)
+        x = np.sort(rng.uniform(0, 2 * np.pi, 40))
+        return x.reshape(-1, 1), np.sin(x) + rng.normal(0, noise, 40), ["x"], None
     if name == "synthetic_curve":
         rng = np.random.default_rng(seed)
         x = np.sort(rng.uniform(-3, 3, n_samples))

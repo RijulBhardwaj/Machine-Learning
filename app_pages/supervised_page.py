@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from mlplay import datasets, plots
+from mlplay import datasets, plots, quiz
 from mlplay import supervised as sup
 
 st.title("Supervised learning")
@@ -64,3 +64,4 @@ with b:
 if task == "classification":
     sizes, tr, va = sup.learning_curve_data(sup.build_model(model_name, task, **params), X, y, task)
     st.pyplot(plots.learning_curve_fig(sizes, tr, va, "accuracy"))
+quiz.checkpoint("supervised_page", [('Test accuracy is far below train accuracy. What should you try?', ['Increase model complexity', 'Simplify the model or add data'], 1, 'That gap signals overfitting; simpler models or more data narrow it.'), ('Why do we report metrics on a held-out test split?', ['It is faster', 'Train metrics are optimistic about unseen data'], 1, 'A model has already seen its training rows.'), ('In the learning curve, train and validation scores both plateau low. More data will...', ['Probably not help much', 'Fix everything'], 0, 'Low plateaus mean high bias; the model needs more capacity or features.')])

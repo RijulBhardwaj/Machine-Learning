@@ -11,7 +11,8 @@ st.markdown("""
 - **Compare models**: 5-fold cross-validation table across all models on one dataset.
 - **Step-through**: replay gradient descent on its loss surface, k-means iterations and EM steps.
 - **Bias-variance lab**: complexity slider with train vs cross-validated curves.
+- **Hyperparameter search**: grid vs random search sampled over a CV-score heatmap.
 - **Explain model**: permutation importance and partial dependence.
 - **PCA / LDA**: from-scratch NumPy versions checked against scikit-learn.
-- Supervised page also accepts your own CSV.
+- Every page ends with checkpoint questions. Supervised page also accepts your own CSV.
 """)

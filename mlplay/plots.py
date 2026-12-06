@@ -178,3 +178,22 @@ def projection_fig(Z, y, title, names=None):
     ax.set_title(title); ax.legend(fontsize=7)
     fig.tight_layout()
     return fig
+
+
+def search_fig(cs, gs, Z, grid_res, rand_res):
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4))
+    ax = axs[0]
+    im = ax.imshow(Z, origin="lower", aspect="auto", cmap="viridis",
+                   extent=[cs[0], cs[-1], gs[0], gs[-1]])
+    for res, mk, col, lab in [(grid_res, "s", "white", "grid"), (rand_res, "o", "#ff7f0e", "random")]:
+        p = np.array(res["points"])
+        ax.scatter(p[:, 0], p[:, 1], marker=mk, c=col, edgecolor="black", s=40, label=lab)
+    fig.colorbar(im, ax=ax, label="CV accuracy")
+    ax.set_xlabel("log10 C"); ax.set_ylabel("log10 gamma"); ax.legend(fontsize=8)
+    ax.set_title("Sampled points over CV-accuracy surface")
+    for res, col, lab in [(grid_res, "#1f77b4", "grid"), (rand_res, "#ff7f0e", "random")]:
+        axs[1].plot(range(1, len(res["best_so_far"]) + 1), res["best_so_far"], "o-", color=col, label=lab)
+    axs[1].set_xlabel("evaluations"); axs[1].set_ylabel("best CV accuracy so far"); axs[1].legend()
+    axs[1].set_title("Best score vs evaluations")
+    fig.tight_layout()
+    return fig

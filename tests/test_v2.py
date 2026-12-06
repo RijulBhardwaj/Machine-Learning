@@ -82,3 +82,25 @@ def test_poly_sweep_capped_on_many_features():
     X, y, *_ = datasets.load("diabetes")
     _, values, tr, va = lab.complexity_curve("Polynomial Regression", "regression", X, y)
     assert max(values) == 3 and va.mean(1)[2] < va.mean(1)[0]  # degree 3 overfits vs linear
+
+
+def test_sine_small_default_lab_shows_overfitting():
+    X, y, *_ = datasets.load("sine_small", noise=0.6)
+    assert X.shape == (40, 1)
+    _, values, tr, va = lab.complexity_curve("Polynomial Regression", "regression", X, y)
+    assert max(values) == 12
+    cv, train = va.mean(1), tr.mean(1)
+    # CV error (1 - R2) rises at high degree while train score keeps improving
+    assert cv[-1] < cv.max() - 0.15 and cv[-1] < cv[2]
+    assert train[-1] > train[2] and (train[-1] - cv[-1]) > 0.4
+
+
+def test_search_grid_vs_random():
+    from mlplay import search
+    X, y, *_ = datasets.load("moons", noise=0.35)
+    g = search.run_search(X, y, search.grid_points(9))
+    r = search.run_search(X, y, search.random_points(9, seed=1))
+    assert len(g["points"]) == 9 == len(r["points"])
+    for res in (g, r):
+        assert all(b >= a for a, b in zip(res["best_so_far"], res["best_so_far"][1:], strict=False))
+        assert res["best_so_far"][-1] == max(res["scores"])

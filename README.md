@@ -14,7 +14,9 @@ had several bugs; they are now clean, tested functions behind one app.
   K-Means elbow and silhouette sweep over k, and PCA explained variance.
 - **Compare models page**: 5-fold (adjustable) cross-validation table for every model on a dataset.
 - **Step-through page**: replay gradient descent on its loss surface, k-means iterations and EM steps with a slider.
-- **Bias-variance lab**: polynomial degree / tree depth / k slider with train vs 5-fold CV curves and a checkpoint question.
+- **Bias-variance lab**: polynomial degree (default: n=40 noisy sin(x) sample, degrees 1-12) / tree depth / k slider with train vs 5-fold CV curves and a checkpoint question.
+- **Hyperparameter search**: grid vs random search on an RBF SVM (C, gamma) over a CV-accuracy heatmap, with best-so-far curves.
+- Every page ends with checkpoint questions with instant feedback.
 - **Explain model**: permutation importance (held-out split) and partial dependence.
 - **PCA / LDA page**: from-scratch NumPy implementations (`mlplay/decomp.py`) compared live with scikit-learn.
 - **Upload your own CSV** on the Supervised page (numeric features, 10 MB cap).
@@ -64,7 +66,7 @@ Instructors, bootcamps and self-learners who need to show overfitting, EM or gra
 try the same models on their own data, without writing notebooks.
 
 ## Tests and QA
-`pytest -q` (62 tests: scratch vs sklearn, PCA/LDA vs sklearn, step recordings monotone, lab, explain, CSV, AppTest per page),
+`pytest -q` (69 tests: scratch vs sklearn, PCA/LDA vs sklearn, step recordings monotone, lab, explain, CSV, AppTest per page),
 `ruff check .`, `bandit -r mlplay app_pages -ll`, `pip-audit -r requirements.txt` (no known vulnerabilities), CI in `.github/workflows/ci.yml`.
 Decisions and research sources: `docs/DECISIONS.md`.
 

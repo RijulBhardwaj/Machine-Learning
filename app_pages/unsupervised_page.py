@@ -2,7 +2,7 @@ import pandas as pd
 import streamlit as st
 from sklearn.preprocessing import StandardScaler
 
-from mlplay import datasets, plots
+from mlplay import datasets, plots, quiz
 from mlplay import unsupervised as uns
 
 st.title("Unsupervised learning")
@@ -35,3 +35,4 @@ st.subheader("Choosing k (K-Means sweep)")
 rows = uns.k_sweep(Xs, range(2, 9))
 st.pyplot(plots.sweep_fig(rows))
 st.dataframe(pd.DataFrame(rows).round(4), hide_index=True)
+quiz.checkpoint("unsupervised_page", [('Silhouette near 0 means...', ['Clusters overlap or k is wrong', 'Perfect clustering'], 0, 'Near 0 means points sit between clusters.'), ('Why is ARI computed only after fitting?', ['Labels are not used for fitting, only for judging', 'It speeds up fitting'], 0, 'Clustering is unsupervised; true labels only serve as an external check.'), ('Which algorithm can mark points as noise?', ['K-Means', 'DBSCAN', 'Ward'], 1, 'DBSCAN labels low-density points -1.')])

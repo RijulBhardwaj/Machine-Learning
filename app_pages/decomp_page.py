@@ -4,7 +4,7 @@ from sklearn.decomposition import PCA
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.preprocessing import StandardScaler
 
-from mlplay import datasets, plots
+from mlplay import datasets, plots, quiz
 from mlplay.decomp import LDAScratch, PCAScratch
 
 st.title("PCA and LDA (from scratch)")
@@ -22,3 +22,4 @@ b.pyplot(plots.projection_fig(lda.transform(Xs), y, "LDA (supervised: separate c
 ref = LinearDiscriminantAnalysis(n_components=nc).fit(Xs, y).transform(Xs)
 corr = [abs(np.corrcoef(lda.transform(Xs)[:, i], ref[:, i])[0, 1]) for i in range(nc)]
 b.caption(f"Correlation with sklearn LDA per axis: {np.round(corr, 4).tolist()}")
+quiz.checkpoint("decomp_page", [('PCA ignores class labels. LDA...', ['Also ignores them', 'Uses them to separate classes'], 1, 'LDA maximises between-class over within-class scatter.'), ("PCA's first component is the direction of...", ['Largest variance', 'Smallest variance'], 0, 'Components are eigenvectors ordered by explained variance.')])
