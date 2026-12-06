@@ -12,12 +12,11 @@ grid = search.run_search(X, y, search.grid_points(budget))
 rand = search.run_search(X, y, search.random_points(len(grid["points"]), seed=int(seed)))
 st.pyplot(plots.search_fig(cs, gs, Z, grid, rand))
 c1, c2, c3 = st.columns(3)
-c1.metric("Grid best", f"{max(grid['scores']):.3f}", f"{len(grid['points'])} evals", delta_color="off")
-c2.metric("Random best", f"{max(rand['scores']):.3f}", f"{len(rand['points'])} evals", delta_color="off")
+c1.metric(f"Grid best ({len(grid['points'])} evals)", f"{max(grid['scores']):.3f}")
+c2.metric(f"Random best ({len(rand['points'])} evals)", f"{max(rand['scores']):.3f}")
 c3.metric("Surface max (10x10)", f"{Z.max():.3f}")
 st.caption("RBF SVM, C in 1e-2..1e3 and gamma in 1e-4..1e1 (log scale), 5-fold CV accuracy on "
-           f"{len(y)} samples. Both searches get the same number of evaluations; change the seed to see random "
-           "search's luck vary.")
+           f"{len(y)} samples. Both searches get the same number of evaluations.")
 quiz.checkpoint("search", [
     ("Why can random search beat grid search with the same budget?",
      ["It tries more distinct values of each parameter", "It uses a better model", "It avoids cross-validation"],

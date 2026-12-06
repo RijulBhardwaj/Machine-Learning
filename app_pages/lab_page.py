@@ -22,8 +22,8 @@ c1.metric(f"Train {metric}", f"{tr[i].mean():.3f}")
 c2.metric(f"CV {metric}", f"{va[i].mean():.3f}")
 gap = tr[i].mean() - va[i].mean()
 c3.metric("Gap (train - CV)", f"{gap:.3f}")
-st.info("Large gap with high train score: overfitting (high variance). Both scores low: underfitting (high bias). "
-        f"Best CV {param} here: {values[best]}. Scores are 5-fold CV means on {len(y)} samples; the shaded band is +-1 std.")
+st.caption(f"Best CV {param} here: {values[best]}. Scores are 5-fold CV means on {len(y)} samples; "
+           "the shaded band is +-1 std.")
 quiz.checkpoint("lab", [
     ("A model scores 0.99 on train but 0.70 in cross-validation. What is happening?",
      ["Underfitting", "Overfitting", "Good fit"], 1, "A big train/CV gap means the model memorised noise."),

@@ -3,7 +3,6 @@ import streamlit as st
 from mlplay import datasets, plots, quiz, steps
 
 st.title("Step through the algorithms")
-st.caption("Drag the slider to replay each iteration of the from-scratch implementations.")
 algo = st.sidebar.radio("Algorithm", ["Gradient descent (linear regression)", "K-Means", "Gaussian mixture (EM)"])
 
 if algo.startswith("Gradient"):
@@ -15,8 +14,8 @@ if algo.startswith("Gradient"):
     c1.pyplot(plots.gd_fig(info, t))
     c2.metric("Loss", f"{info['loss'][t]:.4f}", delta=None if t == 0 else f"{info['loss'][t] - info['loss'][t - 1]:+.4f}",
               delta_color="inverse")
-    c2.write("Each step moves (w, b) downhill: new = old - lr x gradient. Raise the learning rate past about 1.2 "
-             "to watch it overshoot and diverge; lower it to see slow progress.")
+    c2.write("Each step moves (w, b) downhill: new = old - lr x gradient. Past a learning rate of about 1.2 "
+             "it overshoots and diverges.")
 else:
     ds = st.sidebar.selectbox("Dataset", ["blobs", "moons"])
     k = st.sidebar.slider("k", 2, 6, 3)
