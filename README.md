@@ -1,10 +1,30 @@
 # ML Playground
 
+[![ci](https://github.com/RijulBhardwaj/machine-learning/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/machine-learning/actions/workflows/ci.yml)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/machine-learning&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+
 An interactive Streamlit teaching tool for seeing how classic machine-learning algorithms behave. It grew out of a
 set of small, standalone scripts (KNN, SVM, linear regression, k-means, ...) that used toy hand-typed data and
 had several bugs; they are now clean, tested functions behind one app.
 
 **For:** students and teachers who want to change a hyperparameter and immediately watch the metrics and plots move.
+
+### Screenshots
+
+<img src="docs/screenshots/home.png" width="49%" alt="Home">
+<img src="docs/screenshots/supervised.png" width="49%" alt="Supervised learning page">
+<img src="docs/screenshots/compare.png" width="49%" alt="Compare models">
+<img src="docs/screenshots/lab.png" width="49%" alt="Bias-variance lab">
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+python -m pytest -q
+```
+
+Python 3.13. Or deploy it in one tap with the button above.
 
 ## Features
 - **Supervised page**: pick a task, a built-in dataset, a model and its hyperparameters. Shows train and test metrics
@@ -57,7 +77,7 @@ selectable in the app so you can compare them side by side.
 - Scratch implementations are checked against scikit-learn in `tests/test_scratch.py` (coefficients, inertia, partition agreement, log-likelihood).
 
 ## Limitations
-- Small, clean teaching datasets only; no hyperparameter-search visualisation or feature engineering; uploaded CSVs use numeric columns only.
+- Small, clean teaching datasets only; no feature engineering; uploaded CSVs use numeric columns only.
 - Polynomial regression on `diabetes` (degree 3) badly overfits; that is intentional teaching content, not a bug.
 - Test split and CV use a fixed seed; no confidence intervals beyond the fold standard deviation.
 
@@ -78,4 +98,11 @@ python -m pytest -q
 ```
 
 ## Deploy
-On share.streamlit.io create an app from this repo with main file `streamlit_app.py` (branch `ccr-89469e25-qxfhkm`, Python 3.13). No secrets are needed.
+
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/machine-learning&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+
+share.streamlit.io: repository `RijulBhardwaj/machine-learning`, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. Secrets: none.
+
+## Data & licences
+
+All built-in data is generated or bundled by scikit-learn (BSD-3 licensed library); uploaded CSVs stay in the session. No LICENSE file is present in this repo.
