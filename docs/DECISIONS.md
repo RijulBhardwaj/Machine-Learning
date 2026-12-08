@@ -8,6 +8,7 @@
 - Persona: a data-science instructor or bootcamp student who needs to show overfitting, EM and gradient descent live, and then try the same model on their own CSV.
 
 ## Elephant / goldfish table
+
 | Item | Elephant (repo memory, deploy limits) | Goldfish (first-time user) | Verdict |
 |---|---|---|---|
 | Supervised / Unsupervised / Compare pages | Tested, fast, small data | Clear | KEEP |
@@ -18,4 +19,4 @@
 | PCA / LDA scratch | README admitted those files were empty | Visible projection plot | ADD |
 | Upload CSV | 10 MB cap, numeric columns only, 5000 rows | Lets users try their own data | ADD (supervised page) |
 | Quiz questions | Content-heavy | Useful | IMPROVE: one checkpoint question on the lab page only; rest deferred |
-| Hyperparameter search viz (grid/random/Optuna-lite) | Adds a dependency or sizeable code | Less immediate than the above | CUT for now |
+| Hyperparameter search viz (grid/random/Optuna-lite) | Adds a dependency or sizeable code | Less immediate than the above | ADDED later as a grid vs random SVM search page (`mlplay/search.py`) |

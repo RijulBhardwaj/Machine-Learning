@@ -11,7 +11,7 @@ had several bugs; they are now clean, tested functions behind one app.
 
 **For:** students and teachers who want to change a hyperparameter and immediately watch the metrics and plots move.
 
-### Screenshots
+## Screenshots
 
 <img src="docs/screenshots/home.png" width="49%" alt="Home">
 <img src="docs/screenshots/supervised.png" width="49%" alt="Supervised learning page">
@@ -29,6 +29,7 @@ python -m pytest -q
 Python 3.13. Or deploy it in one tap with the button above.
 
 ## Features
+
 - **Supervised page**: pick a task, a built-in dataset, a model and its hyperparameters. Shows train and test metrics
   (accuracy for classification; R2/RMSE/MAE for regression), a confusion matrix or residual plots, 2D decision regions
   (PCA to 2 components when there are more than 2 features) and a 5-fold learning curve.
@@ -36,15 +37,16 @@ Python 3.13. Or deploy it in one tap with the button above.
   K-Means elbow and silhouette sweep over k, and PCA explained variance.
 - **Compare models page**: 5-fold (adjustable) cross-validation table for every model on a dataset.
 - **Step-through page**: replay gradient descent on its loss surface, k-means iterations and EM steps with a slider.
-- **Bias-variance lab**: polynomial degree (default: n=40 noisy sin(x) sample, degrees 1-12) / tree depth / k slider with train vs 5-fold CV curves and a checkpoint question.
+- **Bias-variance lab**: polynomial degree (default: n=40 noisy sin(x) sample, degrees 1-12), tree depth or k slider with train vs 5-fold CV curves and a checkpoint question.
 - **Hyperparameter search**: grid vs random search on an RBF SVM (C, gamma) over a CV-accuracy heatmap, with best-so-far curves.
-- Every page ends with checkpoint questions with instant feedback.
+- **Checkpoint questions**: pages end with questions that give instant feedback.
 - **Explain model**: permutation importance (held-out split) and partial dependence.
 - **PCA / LDA page**: from-scratch NumPy implementations (`mlplay/decomp.py`) compared live with scikit-learn.
 - **Upload your own CSV** on the Supervised page (numeric features, 10 MB cap).
 - All built-in data is generated or bundled by scikit-learn (iris, wine, breast_cancer, diabetes, make_moons, make_blobs, a synthetic cubic curve). Nothing is downloaded.
 
 ## Algorithm index
+
 | Algorithm | Where | Original script |
 |---|---|---|
 | K-Nearest Neighbours | `mlplay/supervised.py` | Supervised/Classification/KNN.py |
@@ -83,25 +85,17 @@ selectable in the app so you can compare them side by side.
 - Polynomial regression on `diabetes` (degree 3) badly overfits; that is intentional teaching content, not a bug.
 - Test split and CV use a fixed seed; no confidence intervals beyond the fold standard deviation.
 
-## Who it's for / business value
+## Use cases
+
 Instructors, bootcamps and self-learners who need to show overfitting, EM or gradient descent live and let students
 try the same models on their own data, without writing notebooks.
 
 ## Tests and QA
-`pytest -q` (69 tests: scratch vs sklearn, PCA/LDA vs sklearn, step recordings monotone, lab, explain, CSV, AppTest per page),
-`ruff check .`, `bandit -r mlplay app_pages -ll`, `pip-audit -r requirements.txt` (no known vulnerabilities), CI in `.github/workflows/ci.yml`.
+
+`pytest -q` (scratch vs sklearn, PCA/LDA vs sklearn, step recordings monotone, lab, explain, CSV, AppTest per page), `ruff check .`, `bandit -r mlplay app_pages -ll`, `pip-audit -r requirements.txt` (no known vulnerabilities), CI in `.github/workflows/ci.yml`.
 Decisions and research sources: `docs/DECISIONS.md`.
 
-## Run locally
-```
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-python -m pytest -q
-```
-
 ## Deploy
-
-[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/machine-learning&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
 
 share.streamlit.io: repository `RijulBhardwaj/machine-learning`, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. Secrets: none.
 
