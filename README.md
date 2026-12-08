@@ -2,8 +2,8 @@
 
 **Live app:** [https://rijulbhardwaj-machine-learning-streamlit-app-ccr-89469e2-4eumrw.streamlit.app/](https://rijulbhardwaj-machine-learning-streamlit-app-ccr-89469e2-4eumrw.streamlit.app/)
 
-[![ci](https://github.com/RijulBhardwaj/machine-learning/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/machine-learning/actions/workflows/ci.yml)
-[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/machine-learning&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+[![ci](https://github.com/RijulBhardwaj/machine-learning/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RijulBhardwaj/machine-learning/actions/workflows/ci.yml)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/machine-learning&branch=main&mainModule=streamlit_app.py)
 
 An interactive Streamlit teaching tool for seeing how classic machine-learning algorithms behave. It grew out of a
 set of small, standalone scripts (KNN, SVM, linear regression, k-means, ...) that used toy hand-typed data and
@@ -97,7 +97,7 @@ Decisions and research sources: `docs/DECISIONS.md`.
 
 ## Deploy
 
-share.streamlit.io: repository `RijulBhardwaj/machine-learning`, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. Secrets: none.
+share.streamlit.io: repository `RijulBhardwaj/machine-learning`, branch `main`, main file `streamlit_app.py`, Python 3.13. Secrets: none.
 
 ## Data & licences
 
