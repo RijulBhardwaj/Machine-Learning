@@ -1,0 +1,18 @@
+# managed-by: geo-sync (regenerated from data/profile.json; delete this line to take ownership of the file)
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+type: software
+title: "ML Playground"
+authors:
+  - given-names: "Rijul"
+    family-names: "Bhardwaj"
+    website: "https://personal-website.rijul-ec21.workers.dev/"
+repository-code: "https://github.com/RijulBhardwaj/Machine-Learning"
+url: "https://github.com/RijulBhardwaj/Machine-Learning"
+abstract: "ML Playground: interactive Streamlit app that shows how classic machine-learning algorithms (KNN, SVM, regression, k-means and more) behave, built from the original practice scripts."
+keywords:
+  - "jupyter-notebook"
+  - "machine-learning"
+  - "streamlit"
+  - "supervised-learning"
+  - "unsupervised-learning"
